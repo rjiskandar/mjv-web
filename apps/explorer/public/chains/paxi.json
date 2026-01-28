@@ -1,0 +1,48 @@
+{
+  "chain_name": "paxi-mainnet",
+  "chain_id": "paxi-mainnet",
+  "pretty_name": "Paxi Network",
+  "network_type": "mainnet",
+  "bech32_prefix": "paxi",
+  "slip44": 118,
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "upaxi"
+      }
+    ]
+  },
+  "rpc": [
+    {
+      "address": "https://mainnet-rpc.paxinet.io",
+      "provider": "Paxi Foundation"
+    },
+    {
+      "address": "https://rpc-paxi.winnode.xyz",
+      "provider": "Winnode"
+    }
+  ],
+  "api": [
+    {
+      "address": "https://mainnet-lcd.paxinet.io",
+      "provider": "Paxi Foundation"
+    },
+    {
+      "address": "https://api-paxi.winnode.xyz",
+      "provider": "Winnode"
+    }
+  ],
+  "assets": [
+    {
+      "base": "upaxi",
+      "symbol": "PAXI",
+      "exponent": "6",
+      "coingecko_id": "paxi-network",
+      "logo": "https://file.winsnip.xyz/file/uploads/paxi.jpg"
+    }
+  ],
+  "theme_color": "#812cd6",
+  "logo": "https://file.winsnip.xyz/file/uploads/paxi.jpg",
+  "explorers": [],
+  "updated": "2025-11-23"
+}

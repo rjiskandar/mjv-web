@@ -1,0 +1,67 @@
+{
+  "chain_name": "osmosis-mainnet",
+  "chain_id": "osmosis-1",
+  "pretty_name": "Osmosis",
+  "network_type": "mainnet",
+  "bech32_prefix": "osmo",
+  "slip44": 118,
+  "fees": {
+    "fee_tokens": [
+      {
+        "denom": "uosmo",
+        "fixed_min_gas_price": 0.0025,
+        "low_gas_price": 0.0025,
+        "average_gas_price": 0.025,
+        "high_gas_price": 0.04
+      }
+    ]
+  },
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "uosmo"
+      }
+    ]
+  },
+  "rpc": [
+    {
+      "address": "https://rpc.osmosis.zone",
+      "provider": "Osmosis Foundation"
+    },
+    {
+      "address": "https://osmosis-rpc.polkachu.com",
+      "provider": "Polkachu"
+    },
+    {
+      "address": "https://rpc-osmosis.cosmos-spaces.cloud",
+      "provider": "Cosmos Spaces"
+    }
+  ],
+  "api": [
+    {
+      "address": "https://lcd.osmosis.zone",
+      "provider": "Osmosis Foundation"
+    },
+    {
+      "address": "https://osmosis-api.polkachu.com",
+      "provider": "Polkachu"
+    },
+    {
+      "address": "https://api-osmosis.cosmos-spaces.cloud",
+      "provider": "Cosmos Spaces"
+    }
+  ],
+  "assets": [
+    {
+      "base": "uosmo",
+      "symbol": "OSMO",
+      "exponent": "6",
+      "coingecko_id": "osmosis",
+      "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/12220.png"
+    }
+  ],
+  "theme_color": "#6E1FFF",
+  "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/12220.png",
+  "explorers": [],
+  "updated": "2025-11-19"
+}

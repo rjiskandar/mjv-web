@@ -1,0 +1,48 @@
+{
+  "chain_name": "safrochain-test",
+  "chain_id": "safro-testnet-1",
+  "pretty_name": "SafroChain Testnet",
+  "network_type": "testnet",
+  "bech32_prefix": "safro",
+  "slip44": 118,
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "usafro"
+      }
+    ]
+  },
+  "rpc": [
+    {
+      "address": "https://rpc.testnet.safrochain.com",
+      "provider": "Safro Official"
+    },
+    {
+      "address": "https://rpc-safrochain-testnet.cosmos-spaces.cloud",
+      "provider": "Cosmos Spaces"
+    }
+  ],
+  "api": [
+    {
+      "address": "https://rest.testnet.safrochain.com",
+      "provider": "Safro Official"
+    },
+    {
+      "address": "https://api-safrochain-testnet.cosmos-spaces.cloud",
+      "provider": "Cosmos Spaces"
+    }
+  ],
+  "assets": [
+    {
+      "base": "usafro",
+      "symbol": "SAF",
+      "exponent": "6",
+      "coingecko_id": "unknown",
+      "logo": ""
+    }
+  ],
+  "theme_color": "#812cd6",
+  "logo": "",
+  "explorers": [],
+  "updated": "2025-11-17"
+}

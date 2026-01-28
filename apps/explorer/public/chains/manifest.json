@@ -1,0 +1,45 @@
+{
+  "chains": [
+    {
+      "chain_id": "lumen",
+      "pretty_name": "Lumen Network",
+      "file": "/chains/lumen-mainnet.json"
+    },
+    {
+      "chain_id": "cosmoshub-4",
+      "pretty_name": "Cosmos Hub",
+      "file": "/chains/cosmoshub.json"
+    },
+    {
+      "chain_id": "osmosis-1",
+      "pretty_name": "Osmosis",
+      "file": "/chains/osmosis.json"
+    },
+
+    {
+      "chain_id": "paxi-mainnet",
+      "pretty_name": "Paxi",
+      "file": "/chains/paxi.json"
+    },
+    {
+      "chain_id": "safro-testnet-1",
+      "pretty_name": "Safrochain Testnet",
+      "file": "/chains/safro-testnet.json"
+    },
+    {
+      "chain_id": "empe-testnet-2",
+      "pretty_name": "Emperia Testnet",
+      "file": "/chains/emperia-testnet.json"
+    },
+    {
+      "chain_id": "cnho-stable-1",
+      "pretty_name": "CNHO Stable",
+      "file": "/chains/cnho-stable.json"
+    },
+     {
+      "chain_id": "shido_9008-1",
+      "pretty_name": "Shido Mainnet",
+      "file": "/chains/shido-mainnet.json"
+    }
+  ]
+}

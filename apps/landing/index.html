@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MJV - Professional Crypto Validator</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link 
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" 
+rel="stylesheet">
+    
+    <link rel="stylesheet" 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES BASED ON YOUR LOGO --- */
+        :root {
+            --primary-color: #40857E; /* Teal from Shield */
+            --primary-hover: #326b65;
+            --dark-text: #2D3339;     /* Dark Grey from Text */
+            --light-bg: #F9FAFB;
+            --white: #FFFFFF;
+            --grey-text: #6B7280;
+            --border-color: #E5E7EB;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--dark-text);
+        }
+
+        .logo img {
+            height: 44px; /* Adjust based on your actual file */
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--grey-text);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(64, 133, 126, 0.2);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 10%, #f0fdfc 0%, 
+#ffffff 60%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--grey-text);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--dark-text);
+        }
+
+        /* --- STATS BAR (Like Allnodes) --- */
+        .stats-bar {
+            background-color: var(--light-bg);
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--grey-text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--grey-text);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-color: var(--primary-color);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: #effcfb;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: var(--grey-text);
+            font-size: 0.95rem;
+        }
+
+        /* --- SUPPORTED NETWORKS --- */
+        .networks {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .network-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+            opacity: 0.7;
+        }
+
+        .network-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        
+        .network-icon {
+            font-size: 2.5rem;
+            color: #555;
+        }
+
+        /* --- CTA --- */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--dark-text);
+            color: white;
+            border-radius: 20px;
+            margin: 40px auto 80px;
+            max-width: 1160px;
+        }
+
+        .cta h2 {
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            color: #9CA3AF;
+            margin-bottom: 30px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--grey-text);
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .stats-grid, .features-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for single file */
+            .logo span { display: block; }
+        }
+    </style>
+    <script>
+        (function () {
+            if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+                var explorerDev = "http://localhost:5174";
+                var links = document.querySelectorAll("[data-explorer-link]");
+                links.forEach(function (link) {
+                    link.setAttribute("href", explorerDev);
+                });
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="assets/mj.png" 
+alt="MJV Logo" onerror="this.style.display='none'"> 
+                </div>
+                <div class="nav-links">
+                    <a href="#">Networks</a>
+                    <a href="https://explorer.masjv.xyz" data-explorer-link>Staking</a>
+                    <a href="#">Governance</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <a href="https://explorer.masjv.xyz" class="btn-primary" data-explorer-link>Stake Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Institutional-Grade <br> <span>Crypto 
+Validation</span></h1>
+            <p>Amankan jaringan blockchain dan dapatkan reward pasif 
+dengan infrastruktur validator yang handal, non-custodial, dan uptime 
+tinggi.</p>
+            <div class="hero-btns">
+                <a href="https://explorer.masjv.xyz" class="btn-primary" data-explorer-link>Start Staking</a>
+                <a href="#" class="btn-outline">View Networks</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>$10M+</h3>
+                    <p>Total Assets Staked</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99.99%</h3>
+                    <p>Historical Uptime</p>
+                </div>
+                <div class="stat-item">
+                    <h3>0%</h3>
+                    <p>Slashing Events</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5+</h3>
+                    <p>Networks Secured</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Delegate to MJV?</h2>
+                <p>Kami memprioritaskan keamanan aset dan performa 
+jaringan.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas 
+fa-shield-alt"></i></div>
+                    <h3>Enterprise Security</h3>
+                    <p>Infrastruktur kami dilindungi oleh firewall 
+berlapis, proteksi DDoS, dan manajemen kunci HSM (Hardware Security 
+Module).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas 
+fa-server"></i></div>
+                    <h3>High Availability</h3>
+                    <p>Server terdistribusi secara geografis dengan 
+failover otomatis untuk memastikan uptime maksimal dan mencegah 
+slashing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas 
+fa-wallet"></i></div>
+                    <h3>Non-Custodial</h3>
+                    <p>Anda memegang kendali penuh atas aset Anda. Kami 
+hanya memvalidasi, tidak pernah menyentuh private key Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="networks">
+        <div class="container">
+            <div class="section-header">
+                <h2>Supported Networks</h2>
+                <p>Stake token favorit Anda bersama kami</p>
+            </div>
+            <div class="network-grid">
+                <div class="network-item">
+                    <img style="width: 40px; height: 40px;" src="assets/lumen.png">
+                    <span>Lumen Network</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="cta">
+            <h2>Ready to earn rewards?</h2>
+            <p>Bergabunglah dengan delegator lain yang mempercayakan 
+validasi aset mereka kepada MJV.</p>
+            <a href="#" class="btn-primary" style="background-color: 
+white; color: var(--dark-text);">Delegate Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <a href="lumen://mjv.lmn">MJ Validator</a> . All rights reserved.</p>
+            <div style="margin-top: 10px; font-size: 1.2rem;">
+                <a href="#" style="margin: 0 10px;"><i class="fab 
+fa-twitter"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fab 
+fa-telegram"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fab 
+fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

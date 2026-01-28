@@ -1,0 +1,16 @@
+{
+  "name": "mjv-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:landing": "yarn workspace @mjv/landing dev",
+    "dev:explorer": "yarn workspace @mjv/explorer dev",
+    "build": "yarn workspace @mjv/landing build && yarn workspace @mjv/explorer build",
+    "lint": "yarn workspace @mjv/explorer lint",
+    "typecheck": "yarn workspace @mjv/explorer typecheck"
+  }
+}

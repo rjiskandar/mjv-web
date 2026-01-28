@@ -1,0 +1,8 @@
+{
+  "appName": "MJ Validator Explorer",
+  "defaultChainId": "cosmoshub-4",
+  "lcdUrl": "https://rest.lavenderfive.com:443/cosmoshub",
+  "rpcHttp": "https://cosmoshub.tendermintrpc.lava.build:443",
+  "rpcWs": "wss://cosmoshub.tendermintrpc.lava.build:443/websocket",
+  "bech32Prefix": "cosmos"
+}
