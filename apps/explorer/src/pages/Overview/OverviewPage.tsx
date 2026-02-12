@@ -14,6 +14,7 @@ import {
   formatTokenAmount
 } from "../../shared/lib/format";
 import { buildApiTargets, getJsonWithFallback } from "../../shared/api/http";
+import { WalletProfile } from "../../features/wallet/WalletProfile";
 
 export function OverviewPage() {
   const { chainId = "" } = useParams();
@@ -202,8 +203,8 @@ export function OverviewPage() {
   const latestTimeExact = formatDateTime(latestBlock?.time, lang);
   const supplyLabel = supply
     ? formatTokenAmount(supply.amount, supply.denom, chain.assets, lang, {
-        maximumFractionDigits: 1
-      })
+      maximumFractionDigits: 1
+    })
     : "-";
   const bondedLabel = formatTokenAmount(bonded, chain.stakingDenom, chain.assets, lang, {
     compact: true
@@ -224,136 +225,103 @@ export function OverviewPage() {
         style={
           heroColor
             ? ({
-                ["--hero-card-mid" as string]: heroColor,
-                ["--hero-card-start" as string]: `color-mix(in srgb, ${heroColor} 75%, var(--page-bg))`,
-                ["--hero-card-end" as string]: `color-mix(in srgb, ${heroColor} 65%, var(--dark-text))`
-              } as React.CSSProperties)
+              ["--hero-card-mid" as string]: heroColor,
+              ["--hero-card-start" as string]: `color-mix(in srgb, ${heroColor} 75%, var(--page-bg))`,
+              ["--hero-card-end" as string]: `color-mix(in srgb, ${heroColor} 65%, var(--dark-text))`
+            } as React.CSSProperties)
             : undefined
         }
       >
         <div className="row-between">
           <div className="row" style={{ gap: 12 }}>
             {chain.logo ? (
-                <img
-                  src={chain.logo}
-                  alt={chain.pretty_name}
-                  style={{ width: 40, height: 40, borderRadius: 10, objectFit: "cover" }}
-                />
-              ) : null}
-              <div className="stack-4">
-                <div className="text-lg text-strong">{chain.pretty_name}</div>
-                <div className="text-sm text-muted">{chain.chain_id}</div>
-              </div>
+              <img
+                src={chain.logo}
+                alt={chain.pretty_name}
+                style={{ width: 40, height: 40, borderRadius: 10, objectFit: "cover" }}
+              />
+            ) : null}
+            <div className="stack-4">
+              <div className="text-lg text-strong">{chain.pretty_name}</div>
+              <div className="text-sm text-muted">{chain.chain_id}</div>
             </div>
-            <div
-              className={`pill ${
-                chain.network_type === "mainnet" ? "pill--mainnet" : "pill--testnet"
+          </div>
+          <div
+            className={`pill ${chain.network_type === "mainnet" ? "pill--mainnet" : "pill--testnet"
               }`}
-            >
-              {chain.network_type}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 grid-cols-2 grid-cols-3 gap-16">
-            <div className="stat-card stack-4">
-              <div className="text-xs text-muted">Latest Block</div>
-              <div className="stat-value">{latestBlock?.height ?? "-"}</div>
-            </div>
-            <div className="stat-card stack-4">
-              <div className="text-xs text-muted">Block Time</div>
-              <div className="stat-value">{latestTimeLabel}</div>
-              <div className="text-xs text-muted">{latestTimeExact}</div>
-            </div>
-            <div className="stat-card stack-4">
-              <div className="text-xs text-muted">Inflation</div>
-              <div className="stat-value">{formattedInflation ?? "-"}</div>
-            </div>
-            <div className="stat-card stack-4">
-              <div className="text-xs text-muted">Price</div>
-              <div className="stat-value">{priceLabel}</div>
-              {priceDelta ? <div className="text-xs text-muted">{priceDelta}</div> : null}
-            </div>
-            <div className="stat-card stack-4">
-              <div className="text-xs text-muted">Supply</div>
-              <div className="stat-value">{supplyLabel}</div>
-            </div>
-            <div className="stat-card stack-4">
-              <div className="text-xs text-muted">Bonded Tokens</div>
-              <div className="stat-value">{bondedLabel}</div>
-            </div>
+          >
+            {chain.network_type}
           </div>
         </div>
 
-        {loadingExtra ? <Loading /> : null}
-        {extraError ? <ErrorState title="Failed to load chain stats" detail={extraError} /> : null}
-
-        <div className="grid grid-cols-1 grid-cols-2 gap-16">
-          <Card className="stack-12">
-            <div style={{ fontSize: 18, fontWeight: 800 }}>Latest Blocks</div>
-            {blocks.data?.length ? (
-              <ul className="list">
-                {blocks.data.map((b) => (
-                  <li key={b.height} className="list-item">
-                    <Link to={`/${chain.chain_id}/block/${b.height}`}>Block #{b.height}</Link>
-                    <span className="list-meta" title={formatDateTime(b.time, lang)}>
-                      {formatTimeAgo(b.time, lang)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : blocks.isLoading ? null : (
-              <NoData />
-            )}
-          </Card>
-
-          <Card className="stack-12">
-            <div style={{ fontSize: 18, fontWeight: 800 }}>Latest Transactions</div>
-            {txs.length ? (
-              <ul className="list">
-                {txs.map((tx: any) => (
-                  <li key={tx.txhash} className="list-item">
-                    <Link to={`/${chain.chain_id}/tx/${tx.txhash}`}>
-                      {tx.txhash}
-                    </Link>
-                    <span className="list-meta" title={formatDateTime(tx.timestamp, lang)}>
-                      {formatTimeAgo(tx.timestamp, lang)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <NoData />
-            )}
-          </Card>
+        <div className="grid grid-cols-1 grid-cols-2 grid-cols-3 gap-16">
+          <div className="stat-card stack-4">
+            <div className="text-xs text-muted">Latest Block</div>
+            <div className="stat-value">{latestBlock?.height ?? "-"}</div>
+          </div>
+          <div className="stat-card stack-4">
+            <div className="text-xs text-muted">Block Time</div>
+            <div className="stat-value">{latestTimeLabel}</div>
+            <div className="text-xs text-muted">{latestTimeExact}</div>
+          </div>
+          <div className="stat-card stack-4">
+            <div className="text-xs text-muted">Inflation</div>
+            <div className="stat-value">{formattedInflation ?? "-"}</div>
+          </div>
+          <div className="stat-card stack-4">
+            <div className="text-xs text-muted">Price</div>
+            <div className="stat-value">{priceLabel}</div>
+            {priceDelta ? <div className="text-xs text-muted">{priceDelta}</div> : null}
+          </div>
+          <div className="stat-card stack-4">
+            <div className="text-xs text-muted">Supply</div>
+            <div className="stat-value">{supplyLabel}</div>
+          </div>
+          <div className="stat-card stack-4">
+            <div className="text-xs text-muted">Bonded Tokens</div>
+            <div className="stat-value">{bondedLabel}</div>
+          </div>
         </div>
+      </div>
+
+
+
+      <WalletProfile />
+
+      {loadingExtra ? <Loading /> : null}
+      {extraError ? <ErrorState title="Failed to load chain stats" detail={extraError} /> : null}
+
+      <div className="grid grid-cols-1 grid-cols-2 gap-16">
+        <Card className="stack-12">
+          <div style={{ fontSize: 18, fontWeight: 800 }}>Latest Blocks</div>
+          {blocks.data?.length ? (
+            <ul className="list">
+              {blocks.data.map((b) => (
+                <li key={b.height} className="list-item">
+                  <Link to={`/${chain.chain_id}/block/${b.height}`}>Block #{b.height}</Link>
+                  <span className="list-meta" title={formatDateTime(b.time, lang)}>
+                    {formatTimeAgo(b.time, lang)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : blocks.isLoading ? null : (
+            <NoData />
+          )}
+        </Card>
 
         <Card className="stack-12">
-          <div style={{ fontSize: 18, fontWeight: 800 }}>Top Validators</div>
-          {validators.length ? (
+          <div style={{ fontSize: 18, fontWeight: 800 }}>Latest Transactions</div>
+          {txs.length ? (
             <ul className="list">
-              {validators.map((v: any) => (
-                <li key={v.operator_address} className="list-item">
-                  <div className="stack-2">
-                    <span>{v.description?.moniker ?? v.operator_address}</span>
-                    <span className="text-xs text-muted">{v.operator_address}</span>
-                  </div>
-                  <div className="row" style={{ gap: 12 }}>
-                    <div className="stack-2" style={{ textAlign: "right" }}>
-                      <span className="text-xs text-muted">Voting Power</span>
-                      <span className="text-sm text-strong">
-                        {formatTokenAmount(v.tokens, chain.stakingDenom, chain.assets, lang, {
-                          compact: true
-                        })}
-                      </span>
-                    </div>
-                    <span
-                      className={`pill ${
-                        v.status === "BOND_STATUS_BONDED" ? "pill--mainnet" : "pill--testnet"
-                      }`}
-                    >
-                      {v.status === "BOND_STATUS_BONDED" ? "Bonded" : "Unbonded"}
-                    </span>
-                  </div>
+              {txs.map((tx: any) => (
+                <li key={tx.txhash} className="list-item">
+                  <Link to={`/${chain.chain_id}/tx/${tx.txhash}`}>
+                    {tx.txhash}
+                  </Link>
+                  <span className="list-meta" title={formatDateTime(tx.timestamp, lang)}>
+                    {formatTimeAgo(tx.timestamp, lang)}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -361,6 +329,41 @@ export function OverviewPage() {
             <NoData />
           )}
         </Card>
-    </div>
+      </div>
+
+      <Card className="stack-12">
+        <div style={{ fontSize: 18, fontWeight: 800 }}>Top Validators</div>
+        {validators.length ? (
+          <ul className="list">
+            {validators.map((v: any) => (
+              <li key={v.operator_address} className="list-item">
+                <div className="stack-2">
+                  <span>{v.description?.moniker ?? v.operator_address}</span>
+                  <span className="text-xs text-muted">{v.operator_address}</span>
+                </div>
+                <div className="row" style={{ gap: 12 }}>
+                  <div className="stack-2" style={{ textAlign: "right" }}>
+                    <span className="text-xs text-muted">Voting Power</span>
+                    <span className="text-sm text-strong">
+                      {formatTokenAmount(v.tokens, chain.stakingDenom, chain.assets, lang, {
+                        compact: true
+                      })}
+                    </span>
+                  </div>
+                  <span
+                    className={`pill ${v.status === "BOND_STATUS_BONDED" ? "pill--mainnet" : "pill--testnet"
+                      }`}
+                  >
+                    {v.status === "BOND_STATUS_BONDED" ? "Bonded" : "Unbonded"}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <NoData />
+        )}
+      </Card>
+    </div >
   );
 }

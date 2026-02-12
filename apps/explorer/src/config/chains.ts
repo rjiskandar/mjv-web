@@ -13,6 +13,7 @@ export type ChainAsset = {
 };
 
 export type ChainConfig = {
+  chain_name: string;
   chain_id: string;
   pretty_name: string;
   bech32_prefix: string;
@@ -39,6 +40,7 @@ type Manifest = {
 };
 
 type ChainFile = {
+  chain_name?: string;
   chain_id: string;
   pretty_name: string;
   bech32_prefix: string;
@@ -116,6 +118,8 @@ export async function loadChains(): Promise<ChainConfig[]> {
       const r = await fetch(entry.file, { cache: "no-store" });
       if (!r.ok) throw new Error(`Failed to load chain file: ${entry.file}`);
       const c = assertChainFile(await r.json());
+      const rawChainName = c.chain_name && isNonEmpty(c.chain_name) ? c.chain_name : c.chain_id;
+      const chainName = rawChainName.replace(/-(mainnet|testnet)$/i, "");
       const stakingDenom = c.staking?.staking_tokens?.[0]?.denom ?? "";
       const feeDenom = c.fees?.fee_tokens?.[0]?.denom;
       const assets: ChainAsset[] = (c.assets ?? []).map((asset) => ({
@@ -127,6 +131,7 @@ export async function loadChains(): Promise<ChainConfig[]> {
         coingecko_id: asset.coingecko_id
       }));
       return {
+        chain_name: chainName,
         chain_id: c.chain_id,
         pretty_name: c.pretty_name,
         bech32_prefix: c.bech32_prefix,

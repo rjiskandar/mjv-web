@@ -1,7 +1,10 @@
 import { Outlet, useLocation, NavLink, Link } from "react-router-dom";
 import { useLanguage } from "../providers/LanguageProvider";
 import { useTheme } from "../providers/ThemeProvider";
+import { useChain as useCosmosChain } from "@cosmos-kit/react";
 import { useChain } from "../../features/chain/ChainContext";
+import { shortHash } from "../../shared/lib/format";
+import { useState, useRef, useEffect } from "react";
 
 export function AppShell() {
   const loc = useLocation();
@@ -9,13 +12,133 @@ export function AppShell() {
   const { lang, setLang } = useLanguage();
   const { theme, setTheme } = useTheme();
   const { chain } = useChain();
+  const { address, isWalletConnected, openView, disconnect } = useCosmosChain(chain.chain_name);
+
   const pathParts = loc.pathname.split("/").filter(Boolean);
   const isChainPage = pathParts.length > 0 && pathParts[0] === chain.chain_id;
   const isActive = (segment: string) =>
     loc.pathname.startsWith(`/${chain.chain_id}/${segment}`);
 
+  const walletLabel = isWalletConnected && address
+    ? shortHash(address, 6, 4)
+    : "Connect Wallet";
+
+  // Dropdown state
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isDropdownOpen]);
+
+  const handleWalletButtonClick = () => {
+    if (isWalletConnected) {
+      setIsDropdownOpen(!isDropdownOpen);
+    } else {
+      openView(); // Opens standard Cosmos Kit modal
+    }
+  };
+
+  const handleDisconnect = () => {
+    disconnect();
+    setIsDropdownOpen(false);
+  };
+
+  const handleCopyAddress = async () => {
+    if (address) {
+      await navigator.clipboard.writeText(address);
+      // Optional: show toast notification
+    }
+  };
+
   const headerControls = (
     <div className="row" style={{ gap: 8 }}>
+      <div style={{ position: "relative" }} ref={dropdownRef}>
+        <button
+          className="btn btn-outline btn-sm"
+          onClick={handleWalletButtonClick}
+        >
+          {walletLabel}
+        </button>
+        {isWalletConnected && isDropdownOpen && (
+          <div
+            style={{
+              position: "absolute",
+              top: "calc(100% + 4px)",
+              right: 0,
+              minWidth: 280,
+              background: "var(--page-bg)",
+              border: "1px solid var(--border-color)",
+              borderRadius: 10,
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+              padding: 12,
+              zIndex: 1000,
+            }}
+          >
+            <div style={{ marginBottom: 8 }}>
+              <div
+                className="text-xs text-muted"
+                style={{ marginBottom: 4 }}
+              >
+                Connected Address
+              </div>
+              <div
+                className="text-sm"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "8px 10px",
+                  background: "color-mix(in srgb, var(--border-color) 30%, transparent)",
+                  borderRadius: 6,
+                  fontFamily: "monospace",
+                  wordBreak: "break-all",
+                }}
+              >
+                <span style={{ flex: 1, fontSize: 11 }}>
+                  {address}
+                </span>
+                <button
+                  onClick={handleCopyAddress}
+                  className="btn btn-sm"
+                  style={{
+                    padding: "4px 8px",
+                    minWidth: "auto",
+                    fontSize: 11,
+                  }}
+                  title="Copy address"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+            <button
+              onClick={handleDisconnect}
+              className="btn btn-sm"
+              style={{
+                width: "100%",
+                background: "color-mix(in srgb, red 15%, transparent)",
+                borderColor: "color-mix(in srgb, red 30%, var(--border-color))",
+              }}
+            >
+              Disconnect
+            </button>
+          </div>
+        )}
+      </div>
       <div
         className="text-sm text-muted"
         style={{
@@ -120,17 +243,17 @@ export function AppShell() {
       <div className="container" style={{ padding: "10px 24px" }}>
         <div className="row-between">
           <Link to={'/'}>
-          <div className="row" style={{ gap: 10 }}>
-            <img
-              src="/assets/mjnav.png"
-              alt="MJV"
-              style={{ width: 28, height: 28, borderRadius: 6, objectFit: "cover" }}
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = "none";
-              }}
-            />
-            <span className="text-sm text-strong">MJV Explorer</span>
-          </div>
+            <div className="row" style={{ gap: 10 }}>
+              <img
+                src="/assets/mjnav.png"
+                alt="MJV"
+                style={{ width: 28, height: 28, borderRadius: 6, objectFit: "cover" }}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                }}
+              />
+              <span className="text-sm text-strong">MJV Explorer</span>
+            </div>
           </Link>
           {headerControls}
         </div>

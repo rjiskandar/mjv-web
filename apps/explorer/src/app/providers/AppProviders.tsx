@@ -3,6 +3,7 @@ import { PropsWithChildren, useState } from "react";
 import { ChainProvider } from "../../features/chain/ChainContext";
 import { LanguageProvider } from "./LanguageProvider";
 import { ThemeProvider } from "./ThemeProvider";
+import { WalletProvider } from "./WalletProvider";
 
 export function AppProviders({ children }: PropsWithChildren) {
   const [queryClient] = useState(
@@ -21,9 +22,11 @@ export function AppProviders({ children }: PropsWithChildren) {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <QueryClientProvider client={queryClient}>
-          <ChainProvider>{children}</ChainProvider>
-        </QueryClientProvider>
+        <WalletProvider>
+          <QueryClientProvider client={queryClient}>
+            <ChainProvider>{children}</ChainProvider>
+          </QueryClientProvider>
+        </WalletProvider>
       </LanguageProvider>
     </ThemeProvider>
   );
